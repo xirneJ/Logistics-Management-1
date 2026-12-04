@@ -1,0 +1,172 @@
+/* =========================================================
+   Element Plus 蓝绿冷链主题定制
+   ========================================================= */
+
+:root {
+  --el-color-primary: #55a5b3;
+  --el-color-primary-light-3: #77b6c2;
+  --el-color-primary-light-5: #a1ced7;
+  --el-color-primary-light-7: #c4e3e6;
+  --el-color-primary-light-8: #d7ecee;
+  --el-color-primary-light-9: #e8f4f5;
+  --el-color-primary-dark-2: #287f91;
+
+  --el-color-success: #2fb37a;
+  --el-color-warning: #ffb020;
+  --el-color-danger: #f4553d;
+  --el-color-error: #f4553d;
+  --el-color-info: #7d97a1;
+
+  --el-text-color-primary: #205565;
+  --el-text-color-regular: #2c4a55;
+  --el-text-color-secondary: #5e7783;
+  --el-text-color-placeholder: #9ab3bc;
+
+  --el-border-color: #d4e6ea;
+  --el-border-color-light: #e2eef1;
+  --el-border-color-lighter: #eef6f7;
+  --el-fill-color-blank: #ffffff;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #eef4f5;
+  --el-bg-color-overlay: #f4fafa;
+
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-box-shadow-light: 0 8px 26px rgba(40, 127, 145, 0.12);
+  --el-font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+}
+
+html.dark {
+  --el-color-primary: #6cb9c7;
+  --el-color-primary-light-3: #4d97a6;
+  --el-color-primary-light-5: #3a7684;
+  --el-color-primary-light-7: #2a5865;
+  --el-color-primary-light-8: #20444f;
+  --el-color-primary-light-9: #17323c;
+  --el-color-primary-dark-2: #8fc8d0;
+
+  --el-text-color-primary: #eaf5f7;
+  --el-text-color-regular: #d7e9ec;
+  --el-text-color-secondary: #a3c3ca;
+  --el-text-color-placeholder: #6d8f99;
+
+  --el-border-color: rgba(143, 200, 208, 0.22);
+  --el-border-color-light: rgba(143, 200, 208, 0.15);
+  --el-border-color-lighter: rgba(143, 200, 208, 0.1);
+  --el-fill-color-blank: #0d2b33;
+  --el-bg-color: #0d2b33;
+  --el-bg-color-page: #061a20;
+  --el-bg-color-overlay: #123a45;
+
+  --el-box-shadow-light: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 组件级微调 ---------- */
+.el-card,
+.el-dialog,
+.el-drawer,
+.el-popper {
+  border-radius: var(--radius-md) !important;
+}
+
+.el-dialog {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card-solid);
+}
+
+.el-dialog__header {
+  margin-right: 0;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-color-light);
+  background: var(--brand-gradient-soft);
+}
+
+.el-dialog__title {
+  font-weight: 700;
+  color: var(--text-title);
+}
+
+.el-drawer__header {
+  margin-bottom: 0;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-color-light);
+  color: var(--text-title);
+  font-weight: 700;
+}
+
+.el-table {
+  --el-table-border-color: var(--border-color-light);
+  --el-table-header-bg-color: var(--bg-soft);
+  --el-table-header-text-color: var(--text-secondary);
+  --el-table-row-hover-bg-color: var(--bg-soft);
+  --el-table-bg-color: var(--el-bg-color);
+  --el-table-tr-bg-color: var(--el-bg-color);
+  font-size: 13.5px;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* 仅保留背景色短过渡，禁用 transform，避免行位移重影 */
+.el-table .el-table__row {
+  transition: background-color 0.12s ease;
+  will-change: auto;
+}
+
+.el-table .el-table__row:hover {
+  transform: none;
+}
+
+.el-table__inner-wrapper::before {
+  display: none;
+}
+
+.el-tag {
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  border: none;
+}
+
+.el-button {
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.el-button--primary {
+  background: var(--brand-gradient);
+  border: none;
+  box-shadow: 0 6px 18px rgba(85, 165, 179, 0.28);
+}
+
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background: var(--brand-gradient);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(85, 165, 179, 0.4);
+}
+
+.el-input__wrapper,
+.el-select__wrapper {
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft-2);
+}
+
+.el-timeline-item__node {
+  box-shadow: 0 0 0 4px rgba(40, 127, 145, 0.14);
+}
+
+.el-message-box {
+  border-radius: var(--radius-md);
+}
+
+.el-badge__content {
+  border: none;
+  box-shadow: 0 0 0 2px var(--bg-card-solid);
+}
+
+.el-progress-bar__outer {
+  background: var(--border-color-light);
+}

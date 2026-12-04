@@ -1,0 +1,137 @@
+/* =========================================================
+   银犁冷链智脑 - 设计令牌（蓝绿色冷链主题 + 暗色大屏模式）
+   色卡：冰雾蓝 #E8F4F5 / 浅水青 #C4E3E6 / 清湖蓝 #8FC8D0
+        科技青 #55A5B3 / 深海蓝 #287F91 / 墨青蓝 #205565
+   ========================================================= */
+
+:root {
+  /* ---------- 品牌蓝绿 ---------- */
+  --brand-primary: #55a5b3;
+  --brand-primary-light: #8fc8d0;
+  --brand-primary-dark: #287f91;
+  --brand-gradient: linear-gradient(135deg, #8fc8d0 0%, #55a5b3 55%, #287f91 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #e8f4f5 0%, #c4e3e6 100%);
+  --brand-gradient-yellow: linear-gradient(135deg, #c4e3e6 0%, #8fc8d0 100%);
+
+  /* 六色主色卡 */
+  --c-ice-mist: #e8f4f5;
+  --c-aqua: #c4e3e6;
+  --c-lake: #8fc8d0;
+  --c-tech: #55a5b3;
+  --c-deep: #287f91;
+  --c-ink: #205565;
+
+  /* ---------- 状态色（仅用于异常/警示，不作主色） ---------- */
+  --accent-yellow: #ffc94d;
+  --accent-amber: #ffb020;
+  --accent-red: #f4553d;
+  --accent-green: #2fb37a;
+  --accent-blue: #55a5b3;
+  --accent-purple: #9b6cf7;
+
+  /* ---------- 背景 ---------- */
+  --bg-body: #eef4f5;
+  --bg-body-gradient: radial-gradient(1200px 620px at 10% -12%, #dceef0 0%, rgba(220, 238, 240, 0) 62%),
+    radial-gradient(900px 520px at 100% 0%, #d5ebef 0%, rgba(213, 235, 239, 0) 58%),
+    linear-gradient(180deg, #f2f7f8 0%, #e8f4f5 100%);
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #ffffff;
+  --bg-soft: #e8f4f5;
+  --bg-soft-2: #f4fafa;
+  --bg-sider: linear-gradient(200deg, #ffffff 0%, #e8f4f5 100%);
+  --bg-header: rgba(255, 255, 255, 0.84);
+  --bg-hover: #d8ecef;
+
+  /* ---------- 文字 ---------- */
+  --text-title: #205565;
+  --text-primary: #2c4a55;
+  --text-secondary: #5e7783;
+  --text-muted: #8aa0aa;
+  --text-inverse: #f2f8f9;
+
+  /* ---------- 线条 / 阴影 ---------- */
+  --border-color: #d4e6ea;
+  --border-color-light: #e2eef1;
+  --shadow-xs: 0 1px 4px rgba(40, 127, 145, 0.08);
+  --shadow-sm: 0 3px 12px rgba(40, 127, 145, 0.1);
+  --shadow-md: 0 10px 28px rgba(40, 127, 145, 0.13);
+  --shadow-lg: 0 20px 52px rgba(32, 85, 101, 0.18);
+  --shadow-glow: 0 0 0 1px rgba(85, 165, 179, 0.18), 0 16px 40px rgba(85, 165, 179, 0.22);
+
+  /* ---------- 圆角 ---------- */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* ---------- 布局 ---------- */
+  --header-height: 68px;
+  --sider-width: 226px;
+  --sider-width-collapsed: 76px;
+  --page-gap: 20px;
+
+  /* ---------- 地图配色 ---------- */
+  --map-land: #c4e3e6;
+  --map-border: #8fc8d0;
+  --map-bg: linear-gradient(160deg, #e8f4f5 0%, #dceff2 100%);
+  --map-grid: rgba(143, 200, 208, 0.3);
+  --map-road: #eaf5f6;
+
+  /* ---------- 大屏配色（墨青蓝基调） ---------- */
+  --screen-panel: rgba(244, 250, 251, 0.86);
+  --screen-border: rgba(85, 165, 179, 0.28);
+}
+
+/* =========================================================
+   暗色模式（墨青蓝深色大屏）
+   ========================================================= */
+html.dark {
+  --brand-primary: #6cb9c7;
+  --brand-primary-light: #8fc8d0;
+  --brand-primary-dark: #55a5b3;
+  --brand-gradient: linear-gradient(135deg, #8fc8d0 0%, #55a5b3 55%, #287f91 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(85, 165, 179, 0.18) 0%, rgba(40, 127, 145, 0.1) 100%);
+  --brand-gradient-yellow: linear-gradient(135deg, #c4e3e6 0%, #8fc8d0 100%);
+
+  --bg-body: #061a20;
+  --bg-body-gradient: radial-gradient(1100px 560px at 8% -12%, rgba(85, 165, 179, 0.22) 0%, rgba(85, 165, 179, 0) 62%),
+    radial-gradient(900px 500px at 100% 0%, rgba(143, 200, 208, 0.12) 0%, rgba(143, 200, 208, 0) 58%),
+    linear-gradient(180deg, #0a2530 0%, #061a20 100%);
+  --bg-card: rgba(13, 43, 51, 0.72);
+  --bg-card-solid: #0d2b33;
+  --bg-soft: rgba(85, 165, 179, 0.1);
+  --bg-soft-2: rgba(85, 165, 179, 0.06);
+  --bg-sider: linear-gradient(200deg, #0d2b33 0%, #081f27 100%);
+  --bg-header: rgba(10, 37, 48, 0.8);
+  --bg-hover: rgba(108, 185, 199, 0.12);
+
+  --text-title: #eaf5f7;
+  --text-primary: #d7e9ec;
+  --text-secondary: #a3c3ca;
+  --text-muted: #6d8f99;
+  --text-inverse: #081f27;
+
+  --border-color: rgba(108, 185, 199, 0.22);
+  --border-color-light: rgba(108, 185, 199, 0.12);
+  --shadow-xs: 0 1px 6px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 0 1px rgba(108, 185, 199, 0.28), 0 16px 44px rgba(85, 165, 179, 0.28);
+
+  --map-land: #123a45;
+  --map-border: #2c6270;
+  --map-bg: linear-gradient(160deg, #0c2830 0%, #081d24 100%);
+  --map-grid: rgba(108, 185, 199, 0.1);
+  --map-road: #10333d;
+
+  --screen-panel: rgba(13, 43, 51, 0.78);
+  --screen-border: rgba(108, 185, 199, 0.32);
+}
+
+/* 主题切换过渡 */
+html.theme-transition,
+html.theme-transition * {
+  transition: background-color 0.42s ease, color 0.42s ease, border-color 0.42s ease, box-shadow 0.42s ease;
+}

@@ -1,0 +1,329 @@
+/* =========================================================
+   全局基础样式
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-body);
+  background-image: var(--bg-body-gradient);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffc48c, #ff9a52);
+  border-radius: 99px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8a5a33, #5d3a20);
+}
+
+/* =========================================================
+   通用容器
+   ========================================================= */
+.page-wrap {
+  padding: var(--page-gap) 22px 28px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.panel {
+  position: relative;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease,
+    border-color 0.32s ease;
+}
+
+.panel--hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-glow);
+  border-color: rgba(40, 127, 145, 0.4);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 12px;
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-title);
+  letter-spacing: 0.4px;
+}
+
+.panel__title::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  border-radius: 99px;
+  background: var(--brand-gradient);
+  box-shadow: 0 0 10px rgba(40, 127, 145, 0.6);
+}
+
+.panel__sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.panel__body {
+  padding: 0 20px 20px;
+}
+
+/* ---------- 页面标题 ---------- */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.page-head__title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-title);
+  letter-spacing: 0.6px;
+}
+
+.page-head__title span {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.page-head__desc {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   动画
+   ========================================================= */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -620px 0;
+  }
+  100% {
+    background-position: 620px 0;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-up {
+  animation: fadeInUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-fade {
+  animation: fadeIn 0.7s ease both;
+}
+
+.float-y {
+  animation: floatY 3.4s ease-in-out infinite;
+}
+
+/* 卡片依次入场（快速紧凑，避免切换卡顿感） */
+.stagger > * {
+  animation: fadeInUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(1) {
+  animation-delay: 0s;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.03s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.06s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.09s;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 0.12s;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 0.15s;
+}
+
+/* 页面纵向布局：禁止 flex 压缩子元素（避免 alert 等被裁字） */
+.page > * {
+  flex-shrink: 0;
+}
+
+/* 路由切换（快速淡入，避免卡顿感） */
+.route-fade-enter-active,
+.route-fade-leave-active {
+  transition: opacity 0.1s ease;
+}
+.route-fade-enter-from,
+.route-fade-leave-to {
+  opacity: 0;
+}
+
+/* =========================================================
+   状态标签色
+   ========================================================= */
+.tag-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.text-warn {
+  color: var(--accent-amber);
+}
+.text-run {
+  color: var(--brand-primary);
+}
+.text-done {
+  color: var(--accent-green);
+}
+.text-err {
+  color: var(--accent-red);
+}
+
+/* 数字滚动 */
+.num-font {
+  font-family: 'DIN Alternate', 'Bahnschrift', 'Segoe UI', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 骨架/占位 */
+.placeholder-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ---------- 布局工具类 ---------- */
+.mb-18 {
+  margin-bottom: 18px;
+}
+
+.mt-14 {
+  margin-top: 14px;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

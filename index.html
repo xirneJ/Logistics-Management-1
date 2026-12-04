@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23205565'/%3E%3Cpath d='M12 5v14M5 12h14M7 7l10 10M17 7L7 17' stroke='%238fc8d0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>银犁冷链智脑 | 一体化数字物流管理平台</title>
+    <meta name="description" content="银犁冷链智脑 - 链聚银犁，智达西南。冷链仓储、食材供应链、车辆调度、运输配送、温控追溯与绿色能源管理的一体化数字运营平台" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #e8f4f5;
+      }
+      .boot-loading {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: radial-gradient(1200px 600px at 12% -10%, #c4e3e6 0%, rgba(196, 227, 230, 0) 60%),
+          linear-gradient(180deg, #eef7f8 0%, #e2eff1 100%);
+        font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      }
+      .boot-logo {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: 4px;
+        background: linear-gradient(135deg, #8fc8d0, #55a5b3 55%, #287f91);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .boot-sub {
+        font-size: 12px;
+        letter-spacing: 6px;
+        color: #55a5b3;
+      }
+      .boot-bar {
+        width: 220px;
+        height: 6px;
+        border-radius: 99px;
+        background: #c4e3e6;
+        overflow: hidden;
+      }
+      .boot-bar span {
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #8fc8d0, #287f91);
+        animation: bootSlide 1.2s ease-in-out infinite;
+      }
+      .boot-tip {
+        font-size: 13px;
+        color: #5e7783;
+        letter-spacing: 1px;
+      }
+      .boot-btn {
+        margin-top: 4px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #8fc8d0, #287f91);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 8px 18px rgba(40, 127, 145, 0.28);
+      }
+      @keyframes bootSlide {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(360%);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot-loading">
+        <div class="boot-logo">银犁冷链智脑</div>
+        <div class="boot-sub">链聚银犁 · 智达西南</div>
+        <div class="boot-bar"><span></span></div>
+        <div class="boot-tip">正在装载冷链数字运营引擎...</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+    <script>
+      // 兜底：若以 file:// 直接打开 index.html，模块脚本无法加载，应用永远不会挂载。
+      // 此时给出明确指引，避免卡在无限加载动画上。
+      window.setTimeout(function () {
+        var app = document.getElementById('app')
+        if (!app || !app.querySelector('.boot-loading')) return
+        app.innerHTML =
+          '<div class="boot-loading">' +
+          '<div class="boot-logo">银犁冷链智脑</div>' +
+          '<div class="boot-tip" style="max-width:520px;line-height:1.9;text-align:center">' +
+          '检测到你是直接双击 <b>index.html</b> 打开的（file:// 协议），此方式无法加载程序模块。<br />' +
+          '请改用开发服务器访问：<br />' +
+          '<b>1.</b> 双击项目根目录的 <b>启动服务器.bat</b><br />' +
+          '<b>2.</b> 浏览器打开下方地址' +
+          '</div>' +
+          '<a class="boot-btn" href="http://localhost:5173/#/dashboard">打开 http://localhost:5173/#/dashboard</a>' +
+          '</div>'
+      }, 4000)
+    </script>
+  </body>
+</html>
